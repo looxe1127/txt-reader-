@@ -34,6 +34,10 @@
             --tag-text: #ccc;
         }
         *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+        html,body{
+            width:100%;max-width:100%;overflow-x:hidden;
+            overscroll-behavior-x:none;
+        }
         body{
             font-family:-apple-system,BlinkMacSystemFont,'PingFang HK',sans-serif;
             background:var(--bg);color:var(--text);
@@ -74,26 +78,26 @@
         }
         .book-count-bar .count{font-size:20px;}
         .book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-        .book-grid .book-card{padding:14px;gap:8px;}
+        .book-grid .book-card{padding:14px;gap:8px;min-width:0;}
         .book-grid .book-title{font-size:15px;}
         .book-grid .book-meta{font-size:11px;gap:6px;}
         .book-grid .book-cat{font-size:10px;padding:2px 8px;}
         .book-list-mode{display:flex;flex-direction:column;gap:4px;}
         .book-list-mode .book-row{
-            display:flex;justify-content:space-between;align-items:center;
+            display:flex;justify-content:space-between;align-items:center;gap:8px;
             padding:12px 16px;cursor:pointer;border-radius:10px;
             border-bottom:1px solid var(--border);transition:background .2s;
         }
         .book-list-mode .book-row:active{background:var(--hover);}
-        .book-list-mode .book-row .title{font-size:16px;font-weight:600;}
-        .book-list-mode .book-row .meta{font-size:12px;color:var(--text2);}
+        .book-list-mode .book-row .title{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .book-list-mode .book-row .meta{font-size:12px;color:var(--text2);flex-shrink:0;}
         .book-card{
             background:var(--surface);border:2px solid var(--border);
             border-radius:16px;padding:18px;cursor:pointer;
             transition:all .2s;display:flex;flex-direction:column;gap:10px;
         }
         .book-card:active{border-color:var(--accent);background:var(--hover);}
-        .book-title{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px;word-break:break-all;}
+        .book-title{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;word-break:break-word;}
         .book-meta{font-size:13px;color:var(--text2);display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
         .book-cat{font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--tag-bg);color:var(--tag-text);}
         .book-tags{display:flex;gap:4px;flex-wrap:wrap;}
@@ -110,21 +114,35 @@
         .dup-warning{background:#fff3cd;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;color:#856404;display:none;}
         [data-theme="dark"] .dup-warning{background:#3d3200;color:#ffc107;}
         .dup-warning.show{display:block;}
-        .cat-list-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
-        .cat-list-item .name{font-weight:600;}
-        .cat-list-item .actions{display:flex;gap:8px;}
-        .reader-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:100;flex-direction:column;}
+        .cat-list-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:8px;}
+        .cat-list-item .name{font-weight:600;overflow-wrap:anywhere;}
+        .cat-list-item .actions{display:flex;gap:8px;flex-shrink:0;}
+        .reader-overlay{
+            display:none;position:fixed;inset:0;width:100%;max-width:100vw;
+            overflow-x:hidden;overscroll-behavior-x:none;
+            background:var(--bg);z-index:100;flex-direction:column;
+        }
         .reader-overlay.active{display:flex;}
         .reader-top{
-            display:flex;align-items:center;gap:6px;
+            display:flex;align-items:center;gap:6px;width:100%;max-width:100%;
             padding:8px 12px;border-bottom:2px solid var(--border);
-            background:var(--bg);flex-wrap:nowrap;overflow-x:auto;
+            background:var(--bg);flex-wrap:nowrap;overflow-x:auto;flex-shrink:0;
         }
         .reader-top .btn-sm{padding:6px 10px;font-size:13px;min-height:34px;flex-shrink:0;}
-        .reader-top .spacer{flex:1;}
-        .reader-content{flex:1;overflow-y:auto;padding:20px 16px;font-size:20px;line-height:1.8;white-space:pre-wrap;word-break:break-all;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text;}
-        .reader-bottom{display:flex;justify-content:space-around;padding:10px 12px;border-top:2px solid var(--border);background:var(--bg);gap:6px;}
-        .fix-bar{display:flex;gap:4px;padding:6px 10px;flex-wrap:wrap;align-items:center;background:#fff3cd;border-bottom:2px solid #ffc107;overflow-x:auto;}
+        .reader-top .spacer{flex:1;min-width:8px;}
+        .reader-content{
+            flex:1;width:100%;max-width:100%;min-width:0;
+            overflow-y:auto;overflow-x:hidden;overscroll-behavior-x:none;
+            touch-action:pan-y;
+            padding:20px 16px;font-size:20px;line-height:1.8;
+            white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+            -webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text;
+        }
+        .reader-bottom{
+            display:flex;justify-content:space-around;width:100%;max-width:100%;
+            padding:10px 12px;border-top:2px solid var(--border);background:var(--bg);gap:6px;flex-shrink:0;
+        }
+        .fix-bar{display:flex;gap:4px;padding:6px 10px;flex-wrap:wrap;align-items:center;background:#fff3cd;border-bottom:2px solid #ffc107;overflow-x:auto;flex-shrink:0;}
         [data-theme="dark"] .fix-bar{background:#3d3200;}
         .fix-bar .lbl{font-size:11px;font-weight:700;margin-right:2px;flex-shrink:0;}
         .fix-bar .btn-xs{padding:4px 7px;font-size:11px;min-height:28px;background:#fff;border-color:#ffc107;white-space:nowrap;}
@@ -132,14 +150,14 @@
         .fix-bar .btn-xs.active{background:#ffc107;color:#000;}
         .search-box{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:12px;font-size:16px;background:var(--surface);color:var(--text);font-family:inherit;margin:8px 0;}
         .search-results{max-height:200px;overflow-y:auto;background:var(--surface);border-radius:12px;border:2px solid var(--border);margin-top:6px;}
-        .search-result{padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);font-size:14px;}
+        .search-result{padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);font-size:14px;overflow-wrap:anywhere;}
         .search-result:last-child{border-bottom:none;}
         .search-result:active{background:var(--hover);}
         .toc-sidebar{position:fixed;right:-85%;top:0;width:85%;max-width:350px;height:100%;background:var(--surface);padding:24px 20px;overflow-y:auto;z-index:200;transition:right .3s;box-shadow:-4px 0 20px rgba(0,0,0,.15);}
         .toc-sidebar.active{right:0;}
         .toc-backdrop{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:199;}
         .toc-backdrop.active{display:block;}
-        .toc-item{padding:14px 16px;cursor:pointer;border-radius:10px;margin:4px 0;font-size:16px;}
+        .toc-item{padding:14px 16px;cursor:pointer;border-radius:10px;margin:4px 0;font-size:16px;overflow-wrap:anywhere;}
         .toc-item:active{background:var(--hover);border:1px solid var(--accent);}
         .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:30px;font-size:15px;font-weight:600;z-index:999;white-space:nowrap;pointer-events:none;}
         .hidden{display:none!important;}
@@ -312,26 +330,31 @@
         const getReaderState = k => dbOp('readerState', 'readonly', s => s.get(k)).then(r => r?.value);
         const deleteReaderState = k => dbOp('readerState', 'readwrite', s => s.delete(k));
 
+        function normalizeText(text) {
+            if (!text) return '';
+            // 統一換行，移除 BOM 同零寬字元，避免特定排版令橫向寬度異常
+            return text
+                .replace(/^\uFEFF/, '')
+                .replace(/\r\n?/g, '\n')
+                .replace(/[\u200B-\u200D\uFEFF]/g, '');
+        }
+
         function tryDecode(buffer, enc) {
-            // 支援所有編碼
             const encodings = [
                 'utf-8', 'gbk', 'gb18030', 'big5', 'big5-hkscs',
                 'shift-jis', 'euc-jp', 'euc-kr', 'windows-1252',
                 'iso-8859-1', 'utf-16le', 'utf-16be'
             ];
-            
+
             if (enc && enc !== 'auto') {
-                // 用戶指定編碼
                 try {
                     const t = new TextDecoder(enc).decode(buffer);
-                    if (t.trim().length > 0) return t;
-                } catch(x) {}
-                // fallback to gbk
-                try { return new TextDecoder('gbk').decode(buffer); } catch(x) {}
-                return new TextDecoder('utf-8').decode(buffer);
+                    if (t.trim().length > 0) return normalizeText(t);
+                } catch (x) {}
+                try { return normalizeText(new TextDecoder('gbk').decode(buffer)); } catch (x) {}
+                return normalizeText(new TextDecoder('utf-8').decode(buffer));
             }
-            
-            // 自動模式：試晒所有編碼，揀最少亂碼嗰個
+
             let best = '', bestScore = Infinity;
             for (const e of encodings) {
                 try {
@@ -340,13 +363,13 @@
                     const qm = (t.match(/\?/g) || []).length;
                     const score = (weird * 10 + qm) / Math.max(t.length, 1);
                     if (score < bestScore && t.trim().length > 0) { bestScore = score; best = t; }
-                } catch (x) { }
+                } catch (x) {}
             }
             if (bestScore > 0.5 || !best) {
-                try { best = new TextDecoder('gbk').decode(buffer); } catch (x) { }
+                try { best = new TextDecoder('gbk').decode(buffer); } catch (x) {}
                 if (!best) best = new TextDecoder('utf-8').decode(buffer);
             }
-            return best;
+            return normalizeText(best);
         }
 
         function levenshtein(a, b) {
@@ -376,12 +399,11 @@
 
         async function checkDuplicate(title, text) {
             const books = await getAllBooks();
-            const dup = books.find(b => {
+            return books.find(b => {
                 if (isSimilarTitle(b.title, title)) return true;
                 if (b.content && text && b.content.trim().substring(0, 200) === text.trim().substring(0, 200)) return true;
                 return false;
             });
-            return dup;
         }
 
         function checkDuplicatePaste() {
@@ -389,7 +411,7 @@
             const text = document.getElementById('pasteContent').value.trim();
             const warning = document.getElementById('dupWarning');
             if (!text && !title) { warning.classList.remove('show'); return; }
-            getAllBooks().then(async books => {
+            getAllBooks().then(async () => {
                 const dup = await checkDuplicate(title || '未命名', text);
                 if (dup) {
                     warning.textContent = '⚠️ 可能重複：「' + dup.title + '」';
@@ -401,15 +423,16 @@
         }
 
         async function addBook(text, title, cats, buffer) {
+            const cleanText = normalizeText(text);
             const tags = cats ? cats.split(',').map(t => t.trim()).filter(t => t) : [];
-            const dup = await checkDuplicate(title || '未命名', text);
+            const dup = await checkDuplicate(title || '未命名', cleanText);
             if (dup) {
                 if (!confirm('⚠️ 可能同「' + dup.title + '」重複！\n確定要繼續加入嗎？')) return;
             }
             const book = {
                 id: Date.now().toString(),
                 title: title || '未命名',
-                content: text,
+                content: cleanText,
                 tags: tags,
                 progress: 0,
                 addedDate: new Date().toISOString(),
@@ -471,29 +494,48 @@
 
         function renderTagRow() {
             const tagRow = document.getElementById('tagRow');
-            let html = '<span class="label">🏷️</span><span class="tag active" data-cat="all" onclick="filterCat(\'all\')">全部</span>';
+            tagRow.innerHTML = '';
+
+            const label = document.createElement('span');
+            label.className = 'label';
+            label.textContent = '🏷️';
+            tagRow.appendChild(label);
+
+            const allBtn = document.createElement('span');
+            allBtn.className = 'tag' + (currentCat === 'all' ? ' active' : '');
+            allBtn.textContent = '全部';
+            allBtn.addEventListener('click', () => filterCat('all'));
+            tagRow.appendChild(allBtn);
+
             for (const c of allCategories) {
-                html += '<span class="tag" data-cat="' + escAttr(c) + '" onclick="filterCat(\'' + escAttr(c) + '\')">' + esc(c) + '</span>';
+                const tagEl = document.createElement('span');
+                tagEl.className = 'tag' + (currentCat === c ? ' active' : '');
+                tagEl.textContent = c;
+                tagEl.addEventListener('click', () => filterCat(c));
+                tagRow.appendChild(tagEl);
             }
-            html += '<button class="btn btn-xs" onclick="showCatManager()" style="margin-left:auto;">⚙️ 管理分類</button>';
-            tagRow.innerHTML = html;
-            if (currentCat !== 'all') {
-                document.querySelectorAll('#tagRow .tag').forEach(t => t.classList.remove('active'));
-                const activeTag = document.querySelector('#tagRow .tag[data-cat="' + escAttr(currentCat) + '"]');
-                if (activeTag) activeTag.classList.add('active');
-            }
+
+            const mgrBtn = document.createElement('button');
+            mgrBtn.className = 'btn btn-xs';
+            mgrBtn.style.marginLeft = 'auto';
+            mgrBtn.textContent = '⚙️ 管理分類';
+            mgrBtn.addEventListener('click', showCatManager);
+            tagRow.appendChild(mgrBtn);
         }
 
         function updateCatSuggest() {
             const dl = document.getElementById('catSuggest');
-            dl.innerHTML = allCategories.map(c => '<option value="' + escAttr(c) + '">').join('');
+            dl.innerHTML = '';
+            for (const c of allCategories) {
+                const opt = document.createElement('option');
+                opt.value = c;
+                dl.appendChild(opt);
+            }
         }
 
         function filterCat(cat) {
             currentCat = cat;
-            document.querySelectorAll('#tagRow .tag').forEach(t => t.classList.remove('active'));
-            const activeTag = document.querySelector('#tagRow .tag[data-cat="' + escAttr(cat) + '"]');
-            if (activeTag) activeTag.classList.add('active');
+            renderTagRow();
             refreshBooks();
         }
 
@@ -507,18 +549,41 @@
         async function renderCatManager() {
             const cats = await getAllCats();
             const container = document.getElementById('catListContainer');
+            container.innerHTML = '';
             if (cats.length === 0) {
-                container.innerHTML = '<p style="color:var(--text2);">未有分類</p>';
+                const p = document.createElement('p');
+                p.style.color = 'var(--text2)';
+                p.textContent = '未有分類';
+                container.appendChild(p);
                 return;
             }
-            container.innerHTML = cats.map(c =>
-                '<div class="cat-list-item">' +
-                '<span class="name">🏷️ ' + esc(c) + '</span>' +
-                '<div class="actions">' +
-                '<button class="btn btn-xs" onclick="renameCat(\'' + escAttr(c) + '\')">✏️</button>' +
-                '<button class="btn btn-xs" onclick="deleteCatConfirm(\'' + escAttr(c) + '\')">🗑️</button>' +
-                '</div></div>'
-            ).join('');
+            for (const c of cats) {
+                const item = document.createElement('div');
+                item.className = 'cat-list-item';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'name';
+                nameSpan.textContent = '🏷️ ' + c;
+
+                const actions = document.createElement('div');
+                actions.className = 'actions';
+
+                const renBtn = document.createElement('button');
+                renBtn.className = 'btn btn-xs';
+                renBtn.textContent = '✏️';
+                renBtn.addEventListener('click', () => renameCat(c));
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'btn btn-xs';
+                delBtn.textContent = '🗑️';
+                delBtn.addEventListener('click', () => deleteCatConfirm(c));
+
+                actions.appendChild(renBtn);
+                actions.appendChild(delBtn);
+                item.appendChild(nameSpan);
+                item.appendChild(actions);
+                container.appendChild(item);
+            }
         }
         async function renameCat(oldName) {
             const newName = prompt('✏️ 新分類名：', oldName);
@@ -533,8 +598,10 @@
             }
             await deleteCat(oldName);
             await saveCat(trimmed);
+            if (currentCat === oldName) currentCat = trimmed;
             await loadCategories();
             renderCatManager();
+            refreshBooks();
             toast('✅ 已更新');
         }
         async function deleteCatConfirm(name) {
@@ -547,8 +614,10 @@
                 }
             }
             await deleteCat(name);
+            if (currentCat === name) currentCat = 'all';
             await loadCategories();
             renderCatManager();
+            refreshBooks();
             toast('🗑️ 已刪除');
         }
 
@@ -569,25 +638,100 @@
             const c = document.getElementById('bookContainer');
             document.getElementById('bookCount').textContent = '共 ' + filtered.length + ' 本書';
             document.getElementById('statBooks').textContent = filtered.length;
-            if (!filtered.length) { c.innerHTML = '<div class="empty-state">📭 冇相關書籍</div>'; return; }
+            c.innerHTML = '';
+
+            if (!filtered.length) {
+                c.className = 'book-grid';
+                c.innerHTML = '<div class="empty-state">📭 冇相關書籍</div>';
+                return;
+            }
+
             if (currentView === 'list') {
                 c.className = 'book-list-mode';
-                c.innerHTML = filtered.map(b => {
+                for (const b of filtered) {
                     const p = b.content ? ((b.progress || 0) / b.content.length * 100).toFixed(1) : 0;
-                    return '<div class="book-row" onclick="openBook(\'' + b.id + '\')"><span class="title">📖 ' + esc(b.title) + '</span><span class="meta">📊 ' + p + '%</span></div>';
-                }).join('');
+                    const row = document.createElement('div');
+                    row.className = 'book-row';
+                    row.addEventListener('click', () => openBook(b.id));
+
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = 'title';
+                    titleSpan.textContent = '📖 ' + b.title;
+
+                    const metaSpan = document.createElement('span');
+                    metaSpan.className = 'meta';
+                    metaSpan.textContent = '📊 ' + p + '%';
+
+                    row.appendChild(titleSpan);
+                    row.appendChild(metaSpan);
+                    c.appendChild(row);
+                }
             } else {
                 c.className = 'book-grid';
-                c.innerHTML = filtered.map(b => {
+                for (const b of filtered) {
                     const t = b.content?.length || 1, p = ((b.progress || 0) / t * 100).toFixed(1);
-                    const tagsHtml = (b.tags || []).map(tg => '<span class="book-cat">' + esc(tg) + '</span>').join('');
-                    return '<div class="book-card" onclick="openBook(\'' + b.id + '\')"><div class="book-title">📖 ' + esc(b.title) + '</div>' + (tagsHtml ? '<div class="book-tags">' + tagsHtml + '</div>' : '') + '<div class="book-meta"><span>📊 ' + p + '%</span></div><div class="pbar"><div class="pfill" style="width:' + p + '%"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-xs" onclick="event.stopPropagation();delBook(\'' + b.id + '\')">🗑️</button><button class="btn btn-xs" onclick="event.stopPropagation();renBook(\'' + b.id + '\')">✏️</button><button class="btn btn-xs" onclick="event.stopPropagation();editTags(\'' + b.id + '\')">🏷️</button></div></div>';
-                }).join('');
+                    const card = document.createElement('div');
+                    card.className = 'book-card';
+                    card.addEventListener('click', () => openBook(b.id));
+
+                    const titleDiv = document.createElement('div');
+                    titleDiv.className = 'book-title';
+                    titleDiv.textContent = '📖 ' + b.title;
+                    card.appendChild(titleDiv);
+
+                    if (b.tags && b.tags.length) {
+                        const tagsDiv = document.createElement('div');
+                        tagsDiv.className = 'book-tags';
+                        for (const tg of b.tags) {
+                            const catSpan = document.createElement('span');
+                            catSpan.className = 'book-cat';
+                            catSpan.textContent = tg;
+                            tagsDiv.appendChild(catSpan);
+                        }
+                        card.appendChild(tagsDiv);
+                    }
+
+                    const metaDiv = document.createElement('div');
+                    metaDiv.className = 'book-meta';
+                    metaDiv.textContent = '📊 ' + p + '%';
+                    card.appendChild(metaDiv);
+
+                    const pbar = document.createElement('div');
+                    pbar.className = 'pbar';
+                    const pfill = document.createElement('div');
+                    pfill.className = 'pfill';
+                    pfill.style.width = p + '%';
+                    pbar.appendChild(pfill);
+                    card.appendChild(pbar);
+
+                    const btnRow = document.createElement('div');
+                    btnRow.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+
+                    const delBtn = document.createElement('button');
+                    delBtn.className = 'btn btn-xs';
+                    delBtn.textContent = '🗑️';
+                    delBtn.addEventListener('click', ev => { ev.stopPropagation(); delBook(b.id); });
+
+                    const renBtn = document.createElement('button');
+                    renBtn.className = 'btn btn-xs';
+                    renBtn.textContent = '✏️';
+                    renBtn.addEventListener('click', ev => { ev.stopPropagation(); renBook(b.id); });
+
+                    const tagBtn = document.createElement('button');
+                    tagBtn.className = 'btn btn-xs';
+                    tagBtn.textContent = '🏷️';
+                    tagBtn.addEventListener('click', ev => { ev.stopPropagation(); editTags(b.id); });
+
+                    btnRow.appendChild(delBtn);
+                    btnRow.appendChild(renBtn);
+                    btnRow.appendChild(tagBtn);
+                    card.appendChild(btnRow);
+                    c.appendChild(card);
+                }
             }
         }
 
         function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-        function escAttr(s) { return s.replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
 
         async function delBook(id) { if (!confirm('🗑️ 確定刪除？')) return; await removeBook(id); await removeRaw(id); toast('🗑️ 已刪除'); refreshBooks(); }
         async function renBook(id) { const b = await getBook(id); const n = prompt('✏️ 新書名：', b.title); if (n && n.trim()) { b.title = n.trim(); await saveBook(b); refreshBooks(); toast('✏️ 已改名'); } }
@@ -617,6 +761,7 @@
             const markerEl = document.getElementById('_jumpMarker');
             const targetScroll = markerEl ? markerEl.offsetTop - 60 : 0;
             el.textContent = currentText;
+            el.scrollLeft = 0;
             return targetScroll;
         }
 
@@ -632,12 +777,20 @@
             document.getElementById('readerOverlay').classList.add('active');
             document.getElementById('fixBar').classList.add('hidden');
             updateContent(b.content, b.fontSize || 20);
+            const el = document.getElementById('readerContent');
+            el.scrollLeft = 0;
             if (b.progress > 0 && b.content) {
-                const el = document.getElementById('readerContent');
-                setTimeout(() => {
-                    const scrollTarget = charPosToScrollPos(b.progress, b.content);
-                    el.scrollTop = scrollTarget;
-                }, 150);
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        setTimeout(() => {
+                            const scrollTarget = charPosToScrollPos(b.progress, b.content);
+                            el.scrollTop = scrollTarget;
+                            el.scrollLeft = 0;
+                        }, 120);
+                    });
+                });
+            } else {
+                el.scrollTop = 0;
             }
             document.getElementById('searchArea').classList.add('hidden');
             document.getElementById('searchResults').innerHTML = '';
@@ -653,7 +806,8 @@
         function updateContent(text, fs) {
             const el = document.getElementById('readerContent');
             el.style.fontSize = (fs || 20) + 'px';
-            el.textContent = text;
+            el.textContent = normalizeText(text);
+            el.scrollLeft = 0;
             document.getElementById('fsLabel').textContent = fs || 20;
         }
 
@@ -676,6 +830,7 @@
             const b = await getBook(currentBook.id);
             if (!b) return;
             const el = document.getElementById('readerContent');
+            if (el) el.scrollLeft = 0;
             if (el && b.content) {
                 const ratio = el.scrollHeight > 0 ? el.scrollTop / el.scrollHeight : 0;
                 b.progress = Math.floor(ratio * b.content.length);
@@ -702,7 +857,10 @@
             currentBook.fontSize = newSize;
             el.style.fontSize = newSize + 'px';
             document.getElementById('fsLabel').textContent = newSize;
-            requestAnimationFrame(() => { el.scrollTop = el.scrollHeight * scrollRatio; });
+            requestAnimationFrame(() => {
+                el.scrollTop = el.scrollHeight * scrollRatio;
+                el.scrollLeft = 0;
+            });
             saveBook(currentBook);
         }
 
@@ -725,7 +883,10 @@
             currentBook.encoding = enc;
             await saveBook(currentBook);
             updateTOC(currentBook);
-            requestAnimationFrame(() => { el.scrollTop = el.scrollHeight * scrollRatio; });
+            requestAnimationFrame(() => {
+                el.scrollTop = el.scrollHeight * scrollRatio;
+                el.scrollLeft = 0;
+            });
             toast('✅ 已用 ' + enc + ' 解碼！');
         }
 
@@ -772,6 +933,7 @@
             const scrollTarget = charPosToScrollPos(charIndex, currentBook.content);
             const el = document.getElementById('readerContent');
             el.scrollTop = scrollTarget;
+            el.scrollLeft = 0;
             document.getElementById('searchArea').classList.add('hidden');
             toast('📍 已跳轉');
         }
@@ -837,6 +999,7 @@
                         if (!b.tags) b.tags = [];
                         if (b.category) { if (!b.tags.includes(b.category)) b.tags.push(b.category); delete b.category; }
                         if (!b.fontSize) b.fontSize = 20;
+                        if (b.content) b.content = normalizeText(b.content);
                         await store.put(b);
                     }
                     await new Promise(r => { tx.oncomplete = r; });
@@ -884,6 +1047,10 @@
                     delete b.category; changed = true;
                 }
                 if (!b.fontSize) { b.fontSize = 20; changed = true; }
+                if (b.content) {
+                    const norm = normalizeText(b.content);
+                    if (norm !== b.content) { b.content = norm; changed = true; }
+                }
                 if (changed) await saveBook(b);
             }
             const theme = await getSet('theme');
